@@ -1,0 +1,16 @@
+.main-header{
+    display: none;
+}
+.form-control {
+    opacity: 0.5;
+}
+.main-container{
+    background-image: url(imgg/Gemini_Generated_Image_td1v8ptd1v8ptd1v.png) !important;
+    background-size: 100% 100%;
+}
+.form-select {
+    opacity: 0.5;
+}
+.btn-primary{
+    opacity: 0.8;
+}

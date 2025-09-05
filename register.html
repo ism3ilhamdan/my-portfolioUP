@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="beneficiary.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <header class="main-header">
+    <a href="option.html" class="back-circle-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+    </header>
+    <div class="main-container">
+        <h1>إنشاء حساب جديد</h1>
+        <form id="registrationForm">
+            <div class="mb-3">
+                <label for="fullName" class="form-label">الاسم الرباعي</label>
+                <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+                <label for="idNumber" class="form-label">رقم الهوية (اسم المستخدم)</label>
+                <input type="text" class="form-control" id="idNumber" required>
+            </div>
+            <div class="mb-3">
+                <label for="maritalStatus" class="form-label">الحالة الاجتماعية</label>
+                <select class="form-select" id="maritalStatus" required>
+                    <option value="" disabled selected>اختر حالتك الاجتماعية</option>
+                    <option value="متزوج">متزوج</option>
+                    <option value="أعزب">أعزب</option>
+                </select>
+            </div>
+            <div class="mb-3" id="familyMembersField" style="display:none;">
+                <label for="familyMembers" class="form-label">عدد أفراد الأسرة</label>
+                <input type="number" class="form-control" id="familyMembers" min="1" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">إنشاء حساب</button>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="beneficiary-management.js">
+        // داخل وسم <script> في صفحة register.html
+document.getElementById('registerForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // منع الإرسال الافتراضي للصفحة
+
+    const fullName = document.getElementById('fullName').value;
+    const idNumber = document.getElementById('idNumber').value;
+    const area = document.getElementById('area').value;
+    const dob = document.getElementById('dob').value;
+    const phoneNumber = document.getElementById('phoneNumber').value;
+    const password = document.getElementById('password').value;
+
+    // إنشاء كائن المستخدم الجديد
+    const newUser = {
+        fullName: fullName,
+        idNumber: idNumber,
+        area: area,
+        dob: dob,
+        phoneNumber: phoneNumber,
+        password: password
+    };
+
+    // جلب قائمة المستخدمين الموجودين من localStorage
+    let users = JSON.parse(localStorage.getItem('beneficiaries')) || [];
+
+    // التحقق من أن المستخدم غير موجود بالفعل
+    const userExists = users.some(user => user.idNumber === idNumber);
+    if (userExists) {
+        alert('مستخدم بنفس الرقم الوطني موجود بالفعل!');
+        return;
+    }
+
+    // إضافة المستخدم الجديد إلى القائمة
+    users.push(newUser);
+
+    // حفظ القائمة المحدثة مرة أخرى في localStorage
+    localStorage.setItem('beneficiaries', JSON.stringify(users));
+
+    alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+    window.location.href = 'login.html'; // التوجيه إلى صفحة تسجيل الدخول
+});
+    </script>
+</body>
+</html>
